@@ -19,6 +19,8 @@ class ProductResponse(BaseModel):
     price:Decimal
     stock:int
     vendor_id:int
+    rating: Decimal
+    sales_count: int
     is_active:bool
 
     model_config = ConfigDict(from_attributes=True)

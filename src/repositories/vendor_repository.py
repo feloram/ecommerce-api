@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from src.models.vendor import Vendor
@@ -15,7 +14,8 @@ def create_vendor(
     db: Session,
     name: str,
     description: str | None,
-    user_id: int
+    user_id: int,
+    city:str,
 ):
 
     vendor = Vendor(
@@ -29,3 +29,13 @@ def create_vendor(
     db.refresh(vendor)
 
     return vendor
+
+def get_vendor_by_id(db: Session, vendor_id: int):
+    return (
+        db.query(Vendor)
+        .filter(
+            Vendor.id == vendor_id,
+            Vendor.is_active.is_(True)
+        )
+        .first()
+    )

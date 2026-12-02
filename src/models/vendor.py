@@ -1,4 +1,3 @@
-
 from sqlalchemy import String, Boolean, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -27,6 +26,12 @@ class Vendor(Base):
         ForeignKey("users.id"),
         unique=True,
         nullable=False
+    )
+
+    city: Mapped[str | None] = mapped_column(
+    String(100),
+    nullable=True,
+    index=True
     )
 
     is_active: Mapped[bool] = mapped_column(
