@@ -21,7 +21,8 @@ def create_vendor(
     vendor = Vendor(
         name=name,
         description=description,
-        user_id=user_id
+        user_id=user_id,
+        city=city
     )
 
     db.add(vendor)
